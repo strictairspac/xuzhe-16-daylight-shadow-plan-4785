@@ -13,8 +13,8 @@ export function Button({ primary = false, className, children, ...props }: Butto
   return <ButtonControl {...props} className={classes(primary, className)}>{children}</ButtonControl>
 }
 
-export function StatusPill({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) {
-  return <Badge size="sm" className={"pill " + tone}>{children}</Badge>
+export function StatusPill({ tone = 'neutral', children, 'data-testid': testId }: { tone?: Tone; children: ReactNode; 'data-testid'?: string }) {
+  return <Badge size="sm" className={"pill " + tone} data-testid={testId}>{children}</Badge>
 }
 
 export function LibraryRoot({ children }: { children: ReactNode }) {

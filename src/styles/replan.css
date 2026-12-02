@@ -1,0 +1,70 @@
+/* 棚面停用重排布置单 */
+.replan-sheet { padding: clamp(16px, 2vw, 27px); }
+.replan-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 16px; }
+.replan-head h2 { margin-bottom: 6px; }
+.replan-head p { margin-bottom: 0; max-width: 92ch; }
+.replan-presets { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 18px; }
+.replan-presets .scenario small { white-space: normal; }
+.replan-grid { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.replan-controls { display: grid; gap: 14px; }
+.replan-block { border: 1px solid var(--line); background: var(--bg); padding: 13px 14px; margin: 0; min-width: 0; }
+fieldset.replan-block legend { font-weight: 600; font-size: 14px; padding: 0 6px; color: var(--fg); }
+.replan-checks { display: grid; gap: 7px; margin: 4px 0 8px; }
+.replan-checks label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.replan-checks code, .replan-pos-name small, .step-id, .verdict h4 small, .hold-list h4 small { font-family: var(--code); font-size: 12px; color: var(--muted); }
+.replan-hint { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.55; }
+.replan-pos-list { display: grid; gap: 8px; margin-top: 6px; }
+.replan-pos-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 9px; align-items: center; font-size: 13px; }
+.replan-pos-name { font-weight: 600; display: grid; gap: 1px; }
+.replan-pos-name small { font-weight: 400; }
+.replan-pos-row select { min-height: 36px; font-size: 12.5px; padding: 5px 8px; }
+.replan-output { display: grid; gap: 16px; min-width: 0; }
+.replan-subpanel { border: 1px solid var(--line); background: var(--panel); padding: 16px 18px; min-width: 0; }
+.replan-subpanel > h3 { font-size: 17px; margin-bottom: 8px; }
+.replan-subpanel .metrics { margin-top: 12px; }
+.replan-subpanel .table-scroll table { white-space: normal; min-width: 680px; font-size: 13px; }
+.replan-subpanel .table-scroll th, .replan-subpanel .table-scroll td { white-space: normal; vertical-align: top; line-height: 1.45; }
+.replan-ok-note { border: 1px dashed var(--good); padding: 12px 14px; color: var(--good); margin: 0; font-size: 14px; background: color-mix(in oklch, var(--good) 8%, var(--panel)); }
+.hold-list, .verdict-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hold-list li, .verdict-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 11px; align-items: start; border-top: 1px solid var(--line); padding-top: 11px; }
+.hold-list li:first-child, .verdict-list li:first-child { border-top: 0; padding-top: 0; }
+.hold-list h4, .verdict h4 { margin: 0 0 3px; font-size: 14.5px; }
+.hold-list p, .verdict p { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.move-sequence { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
+.move-step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); position: relative; }
+.move-step:first-child { border-top: 0; padding-top: 2px; }
+.move-step:last-child { padding-bottom: 2px; }
+.step-no { width: 30px; height: 30px; border: 1px solid var(--accent); color: var(--accent); font: 600 14px var(--code); display: grid; place-items: center; background: var(--panel-strong); border-radius: 50%; }
+.phase-buffer .step-no, .phase-buffer-other .step-no { border-color: var(--warn); color: var(--warn); }
+.phase-confirm .step-no { background: var(--accent); color: var(--inverse); }
+.step-title { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 15px; }
+.step-title .step-id { font-size: 12px; }
+.step-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; margin-top: 7px; }
+.route-slot { display: grid; gap: 2px; border: 1px solid var(--line); background: var(--bg); padding: 7px 10px; font-size: 13px; min-width: 0; }
+.route-slot code { font-family: var(--code); font-size: 12px; color: var(--muted); }
+.route-slot.to { border-color: color-mix(in oklch, var(--accent) 55%, var(--line)); background: color-mix(in oklch, var(--accent-soft) 45%, var(--panel)); }
+.route-label { font-size: 11px; color: var(--muted); letter-spacing: .08em; }
+.route-arrow { align-self: center; color: var(--accent); font-weight: 700; font-size: 17px; }
+.turnover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.turnover-card { border: 1px dashed var(--line); background: var(--bg); padding: 12px 14px; display: grid; gap: 6px; }
+.turnover-card.used { border-style: solid; border-color: var(--warn); background: color-mix(in oklch, var(--warn) 7%, var(--panel)); }
+.turnover-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; }
+.turnover-card p { margin: 0; font-size: 12.5px; }
+.replan-sign .signed-note { margin: 12px 0; }
+.replan-history { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; }
+.replan-history summary { cursor: pointer; font-weight: 600; }
+.replan-history ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.replan-history li { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); background: var(--bg); padding: 8px 12px; }
+.replan-divider { display: flex; align-items: baseline; gap: 14px; margin: 26px 0 16px; }
+.replan-divider::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
+.replan-divider h2 { margin: 0; font-size: clamp(19px, 2vw, 24px); }
+@media (max-width: 1080px) {
+  .replan-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .replan-head { flex-direction: column; }
+  .replan-pos-row { grid-template-columns: 1fr; gap: 4px; }
+  .step-route { grid-template-columns: 1fr; }
+  .route-arrow { transform: rotate(90deg); justify-self: center; }
+  .replan-history li { flex-direction: column; align-items: flex-start; }
+}

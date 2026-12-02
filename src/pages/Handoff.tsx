@@ -6,6 +6,7 @@ import { useWorkspace, workspace } from '../store'
 import { Button, StatusPill } from '../library'
 import ResultPanel from '../components/ResultPanel'
 import SectionHead from '../components/SectionHead'
+import ReplanSheet from '../components/ReplanSheet'
 
 export default function Handoff() {
   const { runs, role, handoffs } = useWorkspace()
@@ -15,7 +16,9 @@ export default function Handoff() {
   const run = runs.find(row => row.id === selected) ?? runs[0]
   const signed = handoffs.find(handoff => handoff.runId === run?.id)
   return <main>
-    <SectionHead title={meta.modules[3]} hint="检查输入快照和演算结论，签发并导出交接凭证。" />
+    <SectionHead title={meta.modules[3]} hint="棚面停用后按原遮阴目标重排挪位顺序，核对输入快照和演算结论，签发并导出交接凭证。" />
+    <ReplanSheet />
+    <div className="replan-divider"><h2>分时投影演算与签发凭证</h2></div>
     {run ? <div className="work-grid">
       <div className="result-stack">
         <section className="panel"><h2>演算历史</h2><div className="run-list">{runs.map(row => <button key={row.id}

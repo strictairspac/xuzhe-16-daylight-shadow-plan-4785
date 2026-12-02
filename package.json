@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "check": "tsc --noEmit",
+    "replan:verify": "esbuild scripts/verify-replan.ts --bundle --platform=node --format=esm --outfile=.verify/verify-replan.mjs && node .verify/verify-replan.mjs",
     "build": "npm run check && vite build",
     "preview": "vite preview"
   },

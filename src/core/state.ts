@@ -1,5 +1,7 @@
 import { fields, seedRecords } from '../domain/records'
 import { controls } from '../domain/controls'
+import { incidentPresets, getIncidentPreset } from '../domain/incidents'
+import { defaultSession, fingerprintPlan, type ReplanPlan, type ReplanSession } from '../domain/replan'
 import { readState, writeState } from './storage'
 import { createSnapshot } from './snapshots'
 import { validateFields } from './validation'
@@ -58,6 +60,41 @@ export function createWorkspace() {
       if (current.handoffs.some(handoff => handoff.runId === runId)) return '这份记录已签发。'
       const handoffs = [{ runId, at: new Date().toISOString(), note: note.trim() }, ...current.handoffs]
       return commit({ ...current, handoffs })
+    },
+    replanSession(): ReplanSession {
+      return current.replan?.session ?? defaultSession(incidentPresets[0])
+    },
+    replanSelect(presetId: string) {
+      if (current.role === 'reader') return '访客仅可查看布置单。'
+      const preset = getIncidentPreset(presetId)
+      const session = defaultSession(preset)
+      return commit({ ...current, replan: { session, orders: current.replan?.orders ?? [] } })
+    },
+    replanPatch(patch: Partial<ReplanSession>) {
+      if (current.role === 'reader') return '访客仅可查看布置单。'
+      const session: ReplanSession = { ...(current.replan?.session ?? defaultSession(incidentPresets[0])), ...patch }
+      return commit({ ...current, replan: { session, orders: current.replan?.orders ?? [] } })
+    },
+    replanReset() {
+      if (current.role === 'reader') return '访客仅可查看布置单。'
+      const session = defaultSession(getIncidentPreset(current.replan?.session.presetId ?? incidentPresets[0].id))
+      return commit({ ...current, replan: { session, orders: current.replan?.orders ?? [] } })
+    },
+    signReplan(note: string, plan: ReplanPlan, session: ReplanSession) {
+      if (current.role !== 'reviewer') return '请切换到复核员后签发新布置单。'
+      if (!note.trim()) return '请填写新单交接说明。'
+      if (plan.status === 'infeasible') return '当前重算没有走得通的挪位顺序，请先按页面标注保留原地摊位或更新现场位置。'
+      const order = {
+        id: crypto.randomUUID(),
+        at: new Date().toISOString(),
+        note: note.trim(),
+        fingerprint: fingerprintPlan(session, plan),
+        session: structuredClone(session),
+        presetName: getIncidentPreset(session.presetId).name,
+        plan,
+      }
+      const replan = { session: structuredClone(session), orders: [order, ...(current.replan?.orders ?? [])] }
+      return commit({ ...current, replan })
     },
   }
 }

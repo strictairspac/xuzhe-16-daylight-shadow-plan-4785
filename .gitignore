@@ -30,3 +30,6 @@ venv/
 target/
 *.o
 *.obj
+
+# 重排核验脚本打包产物
+.verify/
